@@ -100,6 +100,7 @@ def main():
     latest = load(os.path.join(ROOT, "public", "data", "daily.json"))[-1:]  # latest session: news for watch.py's deadline updates
     dates = sorted({r["date"] for r in load(os.path.join(ROOT, "data", "candidates.json"))} | set(gold) | {r["date"] for r in latest})
     week_ago = str(dt.date.today() - dt.timedelta(days=7))
+    fresh = str(dt.date.today() - dt.timedelta(days=3))  # AP recap may not be published yet
     todo = [d for d in dates if d not in cache or (cache[d].get("missing") and cache[d]["tried"] < week_ago)]
     new = [d for d in todo if d not in cache]
     robots = urllib.robotparser.RobotFileParser(SITE + "/robots.txt")
@@ -108,12 +109,13 @@ def main():
     for d in todo:
         row = scrape(d, robots, gold.get(d))
         got += bool(row)
-        cache[d] = row or {"date": d, "missing": True, "tried": str(dt.date.today())}
+        if row or d < fresh:
+            cache[d] = row or {"date": d, "missing": True, "tried": str(dt.date.today())}
         time.sleep(1)
     json.dump(sorted(cache.values(), key=lambda r: r["date"]), open(OUT, "w"), ensure_ascii=False, indent=1)
     have = sum(not r.get("missing") for r in cache.values())
     print(f"scraped {got}/{len(todo)} days this run ({len(new)} never tried); {have} of {len(dates)} wanted days on file")
-    if new and got == 0:
+    if any(d < fresh for d in new) and got == 0:
         sys.exit("scrape returned zero rows: source layout or URL pattern probably changed")
 
 

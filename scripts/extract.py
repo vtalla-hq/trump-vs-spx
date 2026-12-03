@@ -90,7 +90,7 @@ def agreement(gold, pred, labels):
 
 
 def main():
-    key = os.environ.get("GROQ_API_KEY")
+    key = os.environ.get("GROQ_API_KEY", "").strip()  # secret pasted with a trailing newline breaks the header
     if not key:
         print("GROQ_API_KEY not set: skipping LLM extraction")
         return

@@ -79,7 +79,7 @@ def main():
         posts[p["id"]] = {**p, "cls": None}
     if not posts:
         sys.exit("watch: feed returned zero posts")
-    key = os.environ.get("GROQ_API_KEY")
+    key = os.environ.get("GROQ_API_KEY", "").strip()  # secret pasted with a trailing newline breaks the header
     if not key:
         dump(P("data", "posts.json"), sorted(posts.values(), key=lambda p: p["ts"]))
         print("GROQ_API_KEY not set: posts stored, classification skipped")
