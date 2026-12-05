@@ -2,17 +2,17 @@
  {
   "date": "2025-02-03",
   "missing": true,
-  "tried": "2026-11-27"
+  "tried": "2026-12-05"
  },
  {
   "date": "2025-02-21",
   "missing": true,
-  "tried": "2026-11-27"
+  "tried": "2026-12-05"
  },
  {
   "date": "2025-02-27",
   "missing": true,
-  "tried": "2026-11-27"
+  "tried": "2026-12-05"
  },
  {
   "date": "2025-03-03",
@@ -24,7 +24,7 @@
  {
   "date": "2025-03-06",
   "missing": true,
-  "tried": "2026-11-27"
+  "tried": "2026-12-05"
  },
  {
   "date": "2025-03-10",
@@ -36,27 +36,27 @@
  {
   "date": "2025-03-14",
   "missing": true,
-  "tried": "2026-11-27"
+  "tried": "2026-12-05"
  },
  {
   "date": "2025-03-24",
   "missing": true,
-  "tried": "2026-11-27"
+  "tried": "2026-12-05"
  },
  {
   "date": "2025-03-28",
   "missing": true,
-  "tried": "2026-11-27"
+  "tried": "2026-12-05"
  },
  {
   "date": "2025-04-03",
   "missing": true,
-  "tried": "2026-11-27"
+  "tried": "2026-12-05"
  },
  {
   "date": "2025-04-04",
   "missing": true,
-  "tried": "2026-11-27"
+  "tried": "2026-12-05"
  },
  {
   "date": "2025-04-07",
@@ -75,22 +75,22 @@
  {
   "date": "2025-04-10",
   "missing": true,
-  "tried": "2026-11-27"
+  "tried": "2026-12-05"
  },
  {
   "date": "2025-04-16",
   "missing": true,
-  "tried": "2026-11-27"
+  "tried": "2026-12-05"
  },
  {
   "date": "2025-04-21",
   "missing": true,
-  "tried": "2026-11-27"
+  "tried": "2026-12-05"
  },
  {
   "date": "2025-04-22",
   "missing": true,
-  "tried": "2026-11-27"
+  "tried": "2026-12-05"
  },
  {
   "date": "2025-05-12",
@@ -102,7 +102,7 @@
  {
   "date": "2025-05-23",
   "missing": true,
-  "tried": "2026-11-27"
+  "tried": "2026-12-05"
  },
  {
   "date": "2025-05-27",
@@ -121,37 +121,37 @@
  {
   "date": "2025-08-01",
   "missing": true,
-  "tried": "2026-11-27"
+  "tried": "2026-12-05"
  },
  {
   "date": "2025-10-10",
   "missing": true,
-  "tried": "2026-11-27"
+  "tried": "2026-12-05"
  },
  {
   "date": "2025-10-13",
   "missing": true,
-  "tried": "2026-11-27"
+  "tried": "2026-12-05"
  },
  {
   "date": "2025-11-10",
   "missing": true,
-  "tried": "2026-11-27"
+  "tried": "2026-12-05"
  },
  {
   "date": "2025-11-13",
   "missing": true,
-  "tried": "2026-11-27"
+  "tried": "2026-12-05"
  },
  {
   "date": "2025-11-20",
   "missing": true,
-  "tried": "2026-11-27"
+  "tried": "2026-12-05"
  },
  {
   "date": "2025-11-24",
   "missing": true,
-  "tried": "2026-11-27"
+  "tried": "2026-12-05"
  },
  {
   "date": "2026-01-20",
@@ -163,22 +163,22 @@
  {
   "date": "2026-01-21",
   "missing": true,
-  "tried": "2026-11-27"
+  "tried": "2026-12-05"
  },
  {
   "date": "2026-02-06",
   "missing": true,
-  "tried": "2026-11-27"
+  "tried": "2026-12-05"
  },
  {
   "date": "2026-02-12",
   "missing": true,
-  "tried": "2026-11-27"
+  "tried": "2026-12-05"
  },
  {
   "date": "2026-02-20",
   "missing": true,
-  "tried": "2026-11-27"
+  "tried": "2026-12-05"
  },
  {
   "date": "2026-03-02",
@@ -354,5 +354,12 @@
   "url": "https://wtop.com/national/2026/12/how-major-us-stock-indexes-fared-thursday-12-3-2026/",
   "title": "How major US stock indexes fared Thursday 12/3/2026",
   "text": "The U.S. stock market swung through an unsettled day of trading as Nvidia zigzagged after its CEO faced tough questions from senators on Capitol Hill.\nThe S&P 500 rose 0.1% Thursday after veering between an early loss of 0.8% and a midday gain of 0.3%. The Dow Jones Industrial Average dropped 0.2%, while the Nasdaq composite added 0.3%.\nBitcoin fell back to where it was two years ago after the U.S. government warned about a “significant threat” discovered by AI companies that could ultimately make the internet less safe. Treasury yields swung in the bond market, while oil prices eased."
+ },
+ {
+  "date": "2026-12-04",
+  "source": "WTOP / AP",
+  "url": "https://wtop.com/national/2026/12/how-major-us-stock-indexes-fared-friday-12-4-2026/",
+  "title": "How major US stock indexes fared Friday 12/4/2026",
+  "text": "The S&P 500 fell 1.5% Friday, even though more stocks rose within the index than fell. The Dow Jones Industrial Average dropped 0.8%, and the Nasdaq composite sank 2.4%.\nNvidia was the heaviest weight on the market as questions continue about whether AI technology can produce enough profit and productivity to make all the investments in chips and data centers worth it. Yields eased in the bond market following a surprisingly weak report on the U.S. job market. Oil prices also fell."
  }
 ]
