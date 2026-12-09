@@ -1,7 +1,7 @@
 {
- "generated": "2026-12-08T07:15:33+00:00",
+ "generated": "2026-12-09T06:04:24+00:00",
  "model_version": "wb-logit-l2-v1/move-boot-v1",
- "last_price_date": "2026-12-07",
+ "last_price_date": "2026-12-08",
  "n_resolved": 12,
  "base_rate": 0.8333,
  "coef": {
@@ -26,24 +26,24 @@
    "origin": "hand",
    "type": "prediction",
    "kind": "deadline",
-   "ts": "2026-12-08T07:15:33+00:00",
-   "date": "2026-12-07",
+   "ts": "2026-12-09T06:04:24+00:00",
+   "date": "2026-12-08",
    "model_version": "wb-logit-l2-v1/move-boot-v1",
    "inputs": {
     "is_tariff": 1.0,
     "log_threat": 2.7726,
-    "days_to_deadline": -3.0,
-    "car_since": -12.9474,
+    "days_to_deadline": -4.0,
+    "car_since": -12.398,
     "d10y_bps": 38.7,
-    "dvix": 7.45,
+    "dvix": 6.02,
     "prior_wb_same_target": 2.0
    },
    "n_train": 12,
-   "p_walkback": 0.8695,
+   "p_walkback": 0.8698,
    "p_base": 0.8333,
    "market": null,
    "move": {
-    "mean": 0.6834,
+    "mean": 0.6841,
     "lo": -1.3381,
     "hi": 2.0863,
     "n_wb": 10,
@@ -62,20 +62,20 @@
    "origin": "hand",
    "type": "prediction",
    "kind": "deadline",
-   "ts": "2026-12-08T07:15:33+00:00",
-   "date": "2026-12-07",
+   "ts": "2026-12-09T06:04:24+00:00",
+   "date": "2026-12-08",
    "model_version": "wb-logit-l2-v1/move-boot-v1",
    "inputs": {
     "is_tariff": 1.0,
     "log_threat": 3.2189,
-    "days_to_deadline": 34.0,
-    "car_since": -9.6417,
+    "days_to_deadline": 33.0,
+    "car_since": -9.0922,
     "d10y_bps": 3.6,
-    "dvix": 9.05,
+    "dvix": 7.62,
     "prior_wb_same_target": 3.0
    },
    "n_train": 12,
-   "p_walkback": 0.943,
+   "p_walkback": 0.9431,
    "p_base": 0.8333,
    "market": {
     "venue": "kalshi",
@@ -87,7 +87,7 @@
     "p_walkback": 0.805
    },
    "move": {
-    "mean": 0.8671,
+    "mean": 0.8674,
     "lo": -1.1419,
     "hi": 2.0863,
     "n_wb": 10,
@@ -106,24 +106,24 @@
    "origin": "hand",
    "type": "prediction",
    "kind": "deadline",
-   "ts": "2026-12-08T07:15:33+00:00",
-   "date": "2026-12-07",
+   "ts": "2026-12-09T06:04:24+00:00",
+   "date": "2026-12-08",
    "model_version": "wb-logit-l2-v1/move-boot-v1",
    "inputs": {
     "is_tariff": 1.0,
     "log_threat": 5.7071,
-    "days_to_deadline": 483.0,
-    "car_since": -8.114,
+    "days_to_deadline": 482.0,
+    "car_since": -7.5646,
     "d10y_bps": -27.3,
-    "dvix": 7.95,
+    "dvix": 6.52,
     "prior_wb_same_target": 0.0
    },
    "n_train": 12,
-   "p_walkback": 0.9578,
+   "p_walkback": 0.9579,
    "p_base": 0.8333,
    "market": null,
    "move": {
-    "mean": 0.9042,
+    "mean": 0.9045,
     "lo": -1.1419,
     "hi": 2.0863,
     "n_wb": 10,
@@ -349,6 +349,6 @@
   },
   "calibration": [],
   "statements": [],
-  "ledger_rows": 27
+  "ledger_rows": 30
  }
 }
