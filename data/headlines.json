@@ -2,17 +2,17 @@
  {
   "date": "2025-02-03",
   "missing": true,
-  "tried": "2026-12-05"
+  "tried": "2026-12-16"
  },
  {
   "date": "2025-02-21",
   "missing": true,
-  "tried": "2026-12-05"
+  "tried": "2026-12-16"
  },
  {
   "date": "2025-02-27",
   "missing": true,
-  "tried": "2026-12-05"
+  "tried": "2026-12-16"
  },
  {
   "date": "2025-03-03",
@@ -24,7 +24,7 @@
  {
   "date": "2025-03-06",
   "missing": true,
-  "tried": "2026-12-05"
+  "tried": "2026-12-16"
  },
  {
   "date": "2025-03-10",
@@ -36,27 +36,27 @@
  {
   "date": "2025-03-14",
   "missing": true,
-  "tried": "2026-12-05"
+  "tried": "2026-12-16"
  },
  {
   "date": "2025-03-24",
   "missing": true,
-  "tried": "2026-12-05"
+  "tried": "2026-12-16"
  },
  {
   "date": "2025-03-28",
   "missing": true,
-  "tried": "2026-12-05"
+  "tried": "2026-12-16"
  },
  {
   "date": "2025-04-03",
   "missing": true,
-  "tried": "2026-12-05"
+  "tried": "2026-12-16"
  },
  {
   "date": "2025-04-04",
   "missing": true,
-  "tried": "2026-12-05"
+  "tried": "2026-12-16"
  },
  {
   "date": "2025-04-07",
@@ -75,22 +75,22 @@
  {
   "date": "2025-04-10",
   "missing": true,
-  "tried": "2026-12-05"
+  "tried": "2026-12-16"
  },
  {
   "date": "2025-04-16",
   "missing": true,
-  "tried": "2026-12-05"
+  "tried": "2026-12-16"
  },
  {
   "date": "2025-04-21",
   "missing": true,
-  "tried": "2026-12-05"
+  "tried": "2026-12-16"
  },
  {
   "date": "2025-04-22",
   "missing": true,
-  "tried": "2026-12-05"
+  "tried": "2026-12-16"
  },
  {
   "date": "2025-05-12",
@@ -102,7 +102,7 @@
  {
   "date": "2025-05-23",
   "missing": true,
-  "tried": "2026-12-05"
+  "tried": "2026-12-16"
  },
  {
   "date": "2025-05-27",
@@ -120,38 +120,40 @@
  },
  {
   "date": "2025-08-01",
-  "missing": true,
-  "tried": "2026-12-05"
+  "source": "linked article",
+  "url": "https://www.pbs.org/newshour/economy/wall-street-slumps-and-bond-yields-sink-following-weak-hiring-numbers-and-new-tariffs",
+  "title": "Wall Street takes worst tumble since May after employers slash hiring and new tariffs roll out",
+  "text": "Damian J. Troise, Associated Press\n\n                    Damian J. Troise, Associated Press\nThe U.S. stock market had its worst day since May on Friday after the government reported a sharp slowdown in hiring and President Donald Trump imposed sweeping tariffs on imports from a number of U.S. trading partners.\nThe S&P 500 fell 1.6%, its biggest decline since May 21 and its fourth straight loss. The index also posted a 2.4% loss for the week, marking a sharp shift from last week's record-setting streak of gains.\nThe Dow Jones Industrial Average fell 1.2%, while the Nasdaq composite fell 2.2%.\nWorries on Wall Street about a weakening economy were heavily reinforced by the latest report on job growth in the U.S. Employers added just 73,000 jobs in July. That is sharply lower than economists expected. The Labor Department also reported that revisions shaved a stunning 258,000 jobs off May and June payrolls."
  },
  {
   "date": "2025-10-10",
   "missing": true,
-  "tried": "2026-12-05"
+  "tried": "2026-12-16"
  },
  {
   "date": "2025-10-13",
   "missing": true,
-  "tried": "2026-12-05"
+  "tried": "2026-12-16"
  },
  {
   "date": "2025-11-10",
   "missing": true,
-  "tried": "2026-12-05"
+  "tried": "2026-12-16"
  },
  {
   "date": "2025-11-13",
   "missing": true,
-  "tried": "2026-12-05"
+  "tried": "2026-12-16"
  },
  {
   "date": "2025-11-20",
   "missing": true,
-  "tried": "2026-12-05"
+  "tried": "2026-12-16"
  },
  {
   "date": "2025-11-24",
   "missing": true,
-  "tried": "2026-12-05"
+  "tried": "2026-12-16"
  },
  {
   "date": "2026-01-20",
@@ -163,22 +165,22 @@
  {
   "date": "2026-01-21",
   "missing": true,
-  "tried": "2026-12-05"
+  "tried": "2026-12-16"
  },
  {
   "date": "2026-02-06",
   "missing": true,
-  "tried": "2026-12-05"
+  "tried": "2026-12-16"
  },
  {
   "date": "2026-02-12",
   "missing": true,
-  "tried": "2026-12-05"
+  "tried": "2026-12-16"
  },
  {
   "date": "2026-02-20",
   "missing": true,
-  "tried": "2026-12-05"
+  "tried": "2026-12-16"
  },
  {
   "date": "2026-03-02",
@@ -396,5 +398,12 @@
   "url": "https://wtop.com/national/2026/12/how-major-us-stock-indexes-fared-friday-12-11-2026/",
   "title": "How major US stock indexes fared Friday 12/11/2026",
   "text": "The U.S. stock market held firmer following its sell-off from the day before. Easing oil prices on Friday helped support it, along with stability for stocks tied to the build-out of AI data centers.\nThe S&P 500 added 0.3%, coming off its 2.9% pummeling from the day before. The Dow Jones Industrial Average dipped 0.3%, and the Nasdaq composite climbed 1.1%.\nThe resilience halted what had become a worldwide slide for stocks. Airlines led the way after the price for a barrel of Brent crude fell 6% and touched a four-month low. Treasury yields eased in the bond market."
+ },
+ {
+  "date": "2026-12-14",
+  "source": "WTOP / AP",
+  "url": "https://wtop.com/national/2026/12/how-major-us-stock-indexes-fared-monday-12-14-2026/",
+  "title": "How major US stock indexes fared Monday 12/14/2026",
+  "text": "The U.S. stock market sank after an early rally quickly evaporated in a wobbly day of trading.\nThe S&P 500 fell 1.2% Monday after erasing a morning gain of nearly 1%. The Dow Jones Industrial Average dropped 1%, and the Nasdaq composite lost 1.2%.\nBanks were some of the heaviest weights on the market amid worries about higher interest rates slowing the economy. JPMorgan Chase dropped nearly 19% below its record set in August. Several other AI-related stocks rose but pared their gains from the morning. Stocks were mixed in Europe following strength in Japan and South Korea."
  }
 ]
