@@ -1,12 +1,12 @@
 import * as d3 from 'd3';
-import { colorFor, fmtDate, fmtPct, toDate } from '../format.js';
-import { svgFor, leftAxis, styleAxis, makeTip } from './common.js';
+import { fmtDate, fmtPct, normTag, toDate } from '../format.js';
+import { svgFor, leftAxis, styleAxis, makeTip, drawMarks } from './common.js';
 
-/** S&P 500 daily close line with a dot per event, sized by that day's move. */
-export function drawTimeline(box, spx, events, selected, onSelect) {
+/** S&P 500 daily close line with a mark per event, sized by that day's move. */
+export function drawTimeline(box, spx, events, selected, filter, onSelect) {
   const narrow = box.clientWidth < 520;
-  const H = narrow ? 260 : 340, mb = 24, mt = 14, mr = narrow ? 22 : 30;
-  const { svg, W } = svgFor(box, H);
+  const H = narrow ? 270 : 360, mb = 24, mt = 14, mr = narrow ? 22 : 30;
+  const { svg, W } = svgFor(box, H, 'S&P 500 daily close since January 2025, with a mark for each event');
   const pts = spx.map((r) => ({ t: toDate(r.date), v: r['^GSPC'] }));
   const evs = events.map((r) => ({ ...r, t: toDate(r.date) }));
 
@@ -25,23 +25,31 @@ export function drawTimeline(box, spx, events, selected, onSelect) {
     return a.v + ((t - a.t) / (b.t - a.t)) * (b.v - a.v);
   };
 
-  const grad = svg.append('defs').append('linearGradient').attr('id', 'area-fade').attr('x1', 0).attr('x2', 0).attr('y1', 0).attr('y2', 1);
-  [[0, 0.22], [0.5, 0.06], [1, 0]].forEach(([o, a]) => grad.append('stop').attr('offset', o).attr('stop-color', 'var(--accent)').attr('stop-opacity', a));
-  svg.append('path').datum(pts).attr('d', d3.area().x((p) => x(p.t)).y0(H - mb).y1((p) => y(p.v))).attr('fill', 'url(#area-fade)');
   svg.append('path').datum(pts).attr('d', d3.line().x((p) => x(p.t)).y((p) => y(p.v)))
-    .attr('fill', 'none').attr('stroke', 'var(--accent)').attr('stroke-width', 1.5).attr('stroke-linejoin', 'round').attr('stroke-linecap', 'round');
+    .attr('fill', 'none').attr('stroke', 'var(--fg)').attr('stroke-width', 1.5).attr('stroke-linejoin', 'round').attr('stroke-linecap', 'round');
 
-  const r = d3.scaleSqrt([0, d3.max(evs, (d) => Math.abs(d.pct)) || 1], [4, 13]);
+  const sel = evs.find((d) => d.id === selected);
+  if (sel) {
+    svg.append('line').attr('x1', x(sel.t)).attr('x2', x(sel.t)).attr('y1', mt).attr('y2', H - mb).attr('stroke', 'var(--fg)').attr('stroke-dasharray', '2 3');
+  }
+
+  const area = d3.scaleLinear([0, d3.max(evs, (d) => Math.abs(d.pct)) || 1], [60, 560]);
+  const off = (d) => filter && normTag(d.tag) !== filter;
   const tip = makeTip(box);
-  svg.append('g').selectAll('circle')
-    .data(evs.sort((a, b) => Math.abs(b.pct) - Math.abs(a.pct)))
-    .join('circle')
-    .attr('cx', (d) => x(d.t)).attr('cy', (d) => y(yAt(d.t))).attr('r', (d) => r(Math.abs(d.pct)))
-    .attr('fill', (d) => colorFor(d.tag)).attr('fill-opacity', (d) => (selected && selected !== d.id ? 0.35 : 0.9))
-    .attr('stroke', (d) => (d.id === selected || d.auto ? 'var(--fg)' : 'var(--panel)')).attr('stroke-width', (d) => (d.id === selected ? 2.5 : 1.5))
+  const marks = svg.append('g').selectAll('path')
+    .data(evs.sort((a, b) => (a.id === selected) - (b.id === selected) || Math.abs(b.pct) - Math.abs(a.pct)))
+    .join('path');
+  drawMarks(marks, (d) => x(d.t), (d) => y(yAt(d.t)), (d) => area(Math.abs(d.pct)))
+    .attr('opacity', (d) => (off(d) ? 0.15 : 1))
+    .attr('stroke', (d) => (d.id === selected || d.auto ? 'var(--fg)' : 'var(--side)')).attr('stroke-width', (d) => (d.id === selected ? 2.5 : 1.5))
     .attr('stroke-dasharray', (d) => (d.auto ? '2 2' : null))
-    .style('cursor', 'pointer')
     .on('mousemove', (ev, d) => tip.show(ev, [['d', fmtDate(d.date) + (d.auto ? ' · auto' : '')], ['', `${fmtPct(d.pct)}  ${d.headline}`]]))
     .on('mouseleave', tip.hide)
     .on('click', (ev, d) => onSelect(d.id));
+
+  if (sel) {
+    const right = x(sel.t) > W - 150;
+    svg.append('text').attr('pointer-events', 'none').attr('class', 'pick').attr('x', x(sel.t) + (right ? -8 : 8)).attr('y', mt + 10).attr('text-anchor', right ? 'end' : 'start')
+      .text(`${fmtPct(sel.pct)}, ${fmtDate(sel.date)}`);
+  }
 }

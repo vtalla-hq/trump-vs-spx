@@ -1,17 +1,20 @@
+import '@fontsource-variable/newsreader/opsz.css';
+import '@fontsource-variable/libre-franklin/wght.css';
 import './style.css';
 import { drawTimeline } from './charts/timeline.js';
 import { drawCredibility } from './charts/credibility.js';
 import { drawThreats } from './charts/threats.js';
 import { renderScorecard } from './ui/scorecard.js';
 import { renderDetail, renderCalibration } from './ui/detail.js';
+import { fitBars, renderBars, renderFilters, syncRecord } from './ui/record.js';
 import { renderEvents, renderKobeissi, renderAR, renderBacktest } from './ui/tables.js';
 import { drawPermutation, drawSectorStrip, drawCalibration } from './charts/numbers.js';
 import { credibility, threatDays } from './stats.js';
-import { el, fmtPct } from './format.js';
+import { el, fmtDate, fmtPct, normTag, tagLabel } from './format.js';
 import { renderDeadlines, renderForecasts } from './ui/forecast.js';
 
 const $ = (id) => document.getElementById(id);
-const state = { events: [], auto: [], spx: [], kob: [], study: null, cal: null, fc: null, selected: null };
+const state = { events: [], auto: [], spx: [], kob: [], study: null, cal: null, fc: null, selected: null, filter: null };
 const handRows = () => state.study.events.filter((r) => !r.auto);
 const studyFor = (id) => state.study.events.find((r) => r.id === id);
 
@@ -22,27 +25,60 @@ async function load(name) {
 }
 const loadOpt = (name, fallback) => load(name).catch(() => fallback);
 
+const all = () => [...state.events, ...state.auto].sort((a, b) => (a.date < b.date ? -1 : 1));
+const visible = () => all().filter((r) => !state.filter || normTag(r.tag) === state.filter);
+
+/** Open an event. From further down the page, bring the pair back into view. */
 function select(id, scroll = false) {
   state.selected = id;
+  if (state.filter && !visible().some((r) => r.id === id)) state.filter = null;
   renderSelected();
-  if (scroll) $('detail').scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+  const box = $('detail'), { top, bottom } = box.getBoundingClientRect();
+  if (scroll || bottom < 120 || top > innerHeight - 120) {
+    box.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    $('said').focus({ preventScroll: true });
+  }
 }
 
-function current() {
-  return [...state.events, ...state.auto].find((r) => r.id === state.selected)
-    || [...state.events].sort((a, b) => Math.abs(b.pct) - Math.abs(a.pct))[0];
+function step(d) {
+  const list = visible(), i = list.findIndex((r) => r.id === state.selected), next = list[i + d];
+  if (!next) return;
+  select(next.id);
+  const btn = (k) => $('said').querySelector(`[data-step="${k}"]`);
+  (btn(d).disabled ? btn(-d) : btn(d)).focus({ preventScroll: true });
+}
+
+function setFilter(tag) {
+  state.filter = tag;
+  const list = visible();
+  if (!list.some((r) => r.id === state.selected)) state.selected = list[0].id;
+  renderSelected();
+}
+
+function drawLine() {
+  const events = all();
+  drawTimeline($('timeline'), state.spx, events, state.selected, state.filter, select);
 }
 
 function renderSelected() {
-  const r = current();
-  renderDetail($('detail'), r, studyFor(r.id));
-  drawTimeline($('timeline'), state.spx, [...state.events, ...state.auto], state.selected, select);
-  renderEvents($('events-table'), state.events, state.selected, select);
-  renderAR($('ar-table'), handRows(), state.events, state.selected, select);
+  const list = visible(), i = list.findIndex((r) => r.id === state.selected), r = list[i];
+  renderDetail($('said'), $('reaction'), r, studyFor(r.id), {
+    pos: i + 1, total: list.length, label: state.filter ? `, ${(tagLabel[state.filter] || state.filter).toLowerCase()}` : '', onStep: step,
+  });
+  const btn = (d) => $('said').querySelector(`[data-step="${d}"]`);
+  btn(-1).disabled = i === 0;
+  btn(1).disabled = i === list.length - 1;
+  $('status').textContent = `${fmtDate(r.date)}: ${r.headline}. S&P 500 ${fmtPct(r.pct)}. ${tagLabel[r.tag] || r.tag}.`;
+  $('filters').querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', (b.dataset.tag || null) === state.filter));
+  $('events-table').querySelectorAll('tr').forEach((tr) => { tr.hidden = Boolean(state.filter && tr.dataset.tag !== state.filter); });
+  $('events-n').textContent = state.filter ? `${list.length} of ${all().length}, ${(tagLabel[state.filter] || state.filter).toLowerCase()}` : `${list.length}`;
+  syncRecord($('bars'), state.selected, state.filter);
+  drawLine();
 }
 
 function renderCharts() {
-  drawTimeline($('timeline'), state.spx, [...state.events, ...state.auto], state.selected, select);
+  fitBars($('bars'));
+  drawLine();
   drawCredibility($('cred'), credibility(state.events), select);
   drawThreats($('decay'), threatDays(state.events), select);
   drawPermutation($('perm'), state.study.permutation.overall);
@@ -57,6 +93,8 @@ function renderNumbers() {
     + Object.entries(p.by_topic).map(([t, v]) => `${t} (n=${v.n}) p ${fmtP(v.p_value)}`).join(' · ') + '.';
   $('bt-cap').textContent = `${bt.rule} ${bt.caveat} Sharpe ${bt.sharpe_annualized?.toFixed(1) ?? '—'} (annualized, n=${bt.n}).`;
   renderBacktest($('bt-table'), bt, state.events, select);
+  $('bt-n').textContent = bt.n;
+  renderAR($('ar-table'), handRows(), state.events, select);
   $('ar-n').textContent = handRows().length;
   renderCalibration($('cal'), state.cal);
 }
@@ -97,10 +135,17 @@ async function init() {
     state.kob = kob;
     state.study = study;
   } catch (err) {
-    $('detail').textContent = `Couldn't load data (${err.message}).`;
+    document.querySelector('.tp').classList.add('failed');
+    $('said').replaceChildren(el('p', 'said', `Couldn't load data (${err.message}).`));
     return;
   }
+  state.selected = [...state.events].sort((a, b) => Math.abs(b.pct) - Math.abs(a.pct))[0].id;
+  // Long reference tables start open on wide screens and closed on phones.
+  if (matchMedia('(min-width: 721px)').matches) document.querySelectorAll('[data-wide-open]').forEach((d) => { d.open = true; });
   renderScorecard(state.events, select);
+  renderFilters($('filters'), all(), setFilter);
+  renderBars($('bars'), all(), select);
+  renderEvents($('events-table'), all(), select);
   renderKobeissi($('kob-table'), state.kob, select);
   renderNumbers();
   renderKpis();
@@ -109,8 +154,14 @@ async function init() {
   renderSelected();
   renderCharts();
 
-  let raf;
-  new ResizeObserver(() => { cancelAnimationFrame(raf); raf = requestAnimationFrame(renderCharts); }).observe(document.querySelector('.tp'));
+  let raf, width = innerWidth;
+  addEventListener('resize', () => {
+    if (innerWidth === width) return;
+    width = innerWidth;
+    cancelAnimationFrame(raf); raf = requestAnimationFrame(renderCharts);
+  });
+  document.querySelectorAll('details').forEach((d) => d.addEventListener('toggle', () => { if (d.open && d.querySelector('.chart')) renderCharts(); }));
+  document.fonts?.ready.then(renderCharts); // axis widths are measured from the real font
 }
 
 init();

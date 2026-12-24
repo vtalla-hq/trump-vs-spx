@@ -1,10 +1,10 @@
 import * as d3 from 'd3';
-import { el } from '../format.js';
+import { colorFor, el, markShape } from '../format.js';
 
-export function svgFor(box, H) {
+export function svgFor(box, H, label) {
   box.replaceChildren();
   const W = Math.max(280, box.clientWidth);
-  const svg = d3.select(box).append('svg').attr('width', '100%').attr('viewBox', `0 0 ${W} ${H}`).style('display', 'block');
+  const svg = d3.select(box).append('svg').attr('width', '100%').attr('viewBox', `0 0 ${W} ${H}`).style('display', 'block').attr('role', 'img').attr('aria-label', label);
   return { svg, W };
 }
 
@@ -42,4 +42,11 @@ export function makeTip(box) {
     },
     hide() { tip.style.display = 'none'; },
   };
+}
+
+/** Event marks: outcome colour plus outcome shape, with an area for size. */
+export function drawMarks(sel, x, y, area) {
+  return sel.attr('d', (d) => markShape(d.tag, area(d))[0])
+    .attr('transform', (d) => `translate(${x(d)},${y(d)}) rotate(${markShape(d.tag, 1)[1]})`)
+    .attr('fill', (d) => colorFor(d.tag)).attr('stroke', 'var(--side)').attr('stroke-width', 1.5).style('cursor', 'pointer');
 }

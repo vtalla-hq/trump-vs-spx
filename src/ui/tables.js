@@ -1,41 +1,55 @@
-import { el, fmtPct, fmtShort, pill } from '../format.js';
+import { el, fmtNum, fmtPct, fmtShort, normTag, pill } from '../format.js';
 
-export function renderEvents(tbody, events, selected, onSelect) {
+const pct = (v) => (v == null ? '—' : fmtPct(v));
+
+/** A cell that carries its own label, shown when tables stack on phones. */
+export function cell(label, content, cls) {
+  const td = el('td', cls);
+  if (label) td.dataset.l = label;
+  td.append(content ?? '—');
+  return td;
+}
+
+/** Row that opens an event. The name is a real button, so it works from the keyboard too. */
+function eventRow(id, name, onSelect) {
+  const tr = el('tr', 'go');
+  tr.dataset.id = id;
+  const b = el('button', 'name', name);
+  b.type = 'button';
+  tr.addEventListener('click', (ev) => { if (!ev.target.closest('a')) onSelect(id, true); });
+  return [tr, b];
+}
+
+export function renderEvents(tbody, events, onSelect) {
   tbody.replaceChildren(...events.map((r) => {
-    const tr = el('tr', r.id === selected ? 'sel' : null);
-    const dir = r.pct > 0 ? 'up' : r.pct < 0 ? 'down' : '';
-    const outcome = el('td', 'hide-sm'); outcome.append(pill(r.tag));
-    tr.append(el('td', 'n', fmtShort(r.date)), el('td', 'n ' + dir, fmtPct(r.pct)), el('td', null, r.headline), outcome);
-    tr.addEventListener('click', () => onSelect(r.id, true));
+    const [tr, b] = eventRow(r.id, r.headline, onSelect);
+    tr.dataset.tag = normTag(r.tag);
+    const said = cell(null, b, 'main'); said.append(el('p', null, r.said));
+    const out = cell(null, pill(r.tag)); if (r.auto) out.append(el('span', 'auto-tag', 'Auto'));
+    tr.append(cell(null, fmtShort(r.date), 'n'), said, cell('Reality', r.did, 'long'), out, cell('S&P 500', fmtPct(r.pct), 'n big'));
     return tr;
   }));
 }
 
 export function renderKobeissi(tbody, posts, onSelect) {
   tbody.replaceChildren(...posts.map((r) => {
-    const tr = el('tr');
-    const a = el('a', null, '↗'); a.href = r.url; a.target = '_blank'; a.rel = 'noopener';
-    const link = el('td'); link.append(a);
-    tr.append(el('td', 'n', fmtShort(r.date)), el('td', null, r.post), link);
-    tr.addEventListener('click', (ev) => { if (ev.target.tagName !== 'A') onSelect(r.event_id, true); });
+    const [tr, b] = eventRow(r.event_id, r.post, onSelect);
+    delete tr.dataset.id;
+    const a = el('a', 'out', '↗'); a.href = r.url; a.target = '_blank'; a.rel = 'noopener';
+    a.setAttribute('aria-label', `Kobeissi Letter post, ${fmtShort(r.date)}`);
+    tr.append(cell(null, fmtShort(r.date), 'n'), cell(null, b), cell(null, a));
     return tr;
   }));
 }
 
-const pct = (v) => (v == null ? '—' : fmtPct(v));
-const dirOf = (v) => (v > 0 ? 'up' : v < 0 ? 'down' : '');
-
 /** One row per event: SPX AR, standardized AR, CARs, VIX and 10Y moves. */
-export function renderAR(tbody, rows, events, selected, onSelect) {
+export function renderAR(tbody, rows, events, onSelect) {
   const byId = Object.fromEntries(events.map((e) => [e.id, e]));
   tbody.replaceChildren(...rows.map((r) => {
-    const tr = el('tr', r.id === selected ? 'sel' : null);
+    const [tr, b] = eventRow(r.id, byId[r.id]?.headline ?? r.id, onSelect);
     const s = r.spx;
-    tr.append(el('td', 'n', fmtShort(r.date)), el('td', null, byId[r.id]?.headline ?? r.id),
-      el('td', 'n ' + dirOf(s.ar), pct(s.ar)), el('td', 'n', s.sar.toFixed(1)),
-      el('td', 'n hide-sm ' + dirOf(s.car['0,1']), pct(s.car['0,1'])), el('td', 'n hide-sm ' + dirOf(s.car['0,5']), pct(s.car['0,5'])),
-      el('td', 'n hide-sm', (r.vix_chg > 0 ? '+' : '') + r.vix_chg.toFixed(1)), el('td', 'n hide-sm', (r.tnx_bps > 0 ? '+' : '') + r.tnx_bps.toFixed(0)));
-    tr.addEventListener('click', () => onSelect(r.id, true));
+    tr.append(cell(null, fmtShort(r.date), 'n'), cell(null, b, 'main'), cell('AR', pct(s.ar), 'n'), cell('σ', fmtNum(s.sar, 1), 'n'),
+      cell('CAR 0,+1', pct(s.car['0,1']), 'n'), cell('CAR 0,+5', pct(s.car['0,5']), 'n'), cell('ΔVIX', fmtNum(r.vix_chg, 1), 'n'), cell('Δ10Y bp', fmtNum(r.tnx_bps, 0), 'n'));
     return tr;
   }));
 }
@@ -44,16 +58,13 @@ export function renderAR(tbody, rows, events, selected, onSelect) {
 export function renderBacktest(tbody, bt, events, onSelect) {
   const byId = Object.fromEntries(events.map((e) => [e.id, e]));
   const rows = bt.trades.map((t) => {
-    const tr = el('tr');
-    tr.append(el('td', 'n', fmtShort(t.entry)), el('td', null, byId[t.id]?.headline ?? t.id),
-      el('td', 'n', `${t.hold_days}d${t.walkback ? '' : '*'}`), el('td', 'n ' + dirOf(t.ret), pct(t.ret)),
-      el('td', 'n hide-sm', pct(t.baseline)), el('td', 'n ' + dirOf(t.excess), pct(t.excess)));
-    tr.addEventListener('click', () => onSelect(t.id, true));
+    const [tr, b] = eventRow(t.id, byId[t.id]?.headline ?? t.id, onSelect);
+    tr.append(cell(null, fmtShort(t.entry), 'n'), cell(null, b, 'main'), cell('Hold', `${t.hold_days}d${t.walkback ? '' : '*'}`, 'n'),
+      cell('Return', pct(t.ret), 'n'), cell('Avg SPX, same hold', pct(t.baseline), 'n'), cell('Excess', pct(t.excess), 'n'));
     return tr;
   });
-  const sum = el('tr');
-  sum.append(el('td', 'n', `n=${bt.n}`), el('td', null, `Hit rate ${Math.round(bt.hit_rate * 100)}%`), el('td', 'n', `${bt.avg_hold_days.toFixed(1)}d`),
-    el('td', 'n ' + dirOf(bt.avg_ret), pct(bt.avg_ret)), el('td', 'n hide-sm', pct(bt.avg_baseline)), el('td', 'n', pct(bt.avg_ret - bt.avg_baseline)));
-  sum.style.fontWeight = 600;
+  const sum = el('tr', 'sum');
+  sum.append(cell(null, `n=${bt.n}`, 'n'), cell(null, `Hit rate ${Math.round(bt.hit_rate * 100)}%`, 'main'), cell('Hold', `${bt.avg_hold_days.toFixed(1)}d`, 'n'),
+    cell('Return', pct(bt.avg_ret), 'n'), cell('Avg SPX, same hold', pct(bt.avg_baseline), 'n'), cell('Excess', pct(bt.avg_ret - bt.avg_baseline), 'n'));
   tbody.replaceChildren(...rows, sum);
 }
