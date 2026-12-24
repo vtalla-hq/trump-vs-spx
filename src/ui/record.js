@@ -38,7 +38,8 @@ export function syncRecord(box, selected, filter) {
   let shown = null;
   for (const b of box.children) {
     const on = b.dataset.id === selected;
-    b.classList.toggle('off', Boolean(filter && b.dataset.tag !== filter));
+    b.disabled = Boolean(filter && b.dataset.tag !== filter);
+    b.classList.toggle('off', b.disabled);
     b.setAttribute('aria-pressed', on);
     b.tabIndex = on ? 0 : -1;
     if (on) shown = b;

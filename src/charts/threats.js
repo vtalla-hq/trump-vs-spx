@@ -10,7 +10,6 @@ export function drawThreats(box, rows, onSelect) {
   const x = d3.scalePoint(rows.map((r) => r.id), [narrow ? 28 : 48, W - (narrow ? 28 : 48)]);
   const y = d3.scaleLinear([d3.min(rows, (r) => r.pct) * 1.1, 0], [H - mb, mt]);
   const ink = 'var(--fg)';
-  const low = d3.min(rows, (r) => r.pct);
 
   svg.append('line').attr('x1', 0).attr('x2', W).attr('y1', y(0)).attr('y2', y(0)).attr('stroke', 'var(--axis)');
   svg.append('path').datum(rows).attr('d', d3.line().x((r) => x(r.id)).y((r) => y(r.pct)))
@@ -22,8 +21,14 @@ export function drawThreats(box, rows, onSelect) {
     .on('mousemove', (ev, r) => tip.show(ev, [['d', fmtDate(r.date)], ['', r.headline]]))
     .on('mouseleave', tip.hide)
     .on('click', (ev, r) => onSelect(r.id));
+  // Labels sit clear of the line: above the zero line for small moves, below the point for local lows.
+  const labelY = (r, i) => {
+    if (y(r.pct) - y(0) < 28) return y(0) - 6;
+    const near = [rows[i - 1], rows[i + 1]].filter(Boolean);
+    return y(r.pct) + (near.every((o) => o.pct > r.pct) ? 18 : -10);
+  };
   svg.selectAll('text.v').data(rows).join('text').attr('class', 'v')
-    .attr('x', (r) => x(r.id)).attr('y', (r) => y(r.pct) + (r.pct === low ? 18 : -10)).attr('text-anchor', 'middle').style('fill', 'var(--fg)').text((r) => fmtPct(r.pct));
+    .attr('x', (r) => x(r.id)).attr('y', labelY).attr('text-anchor', 'middle').style('fill', 'var(--fg)').text((r) => fmtPct(r.pct));
   svg.selectAll('text.l').data(rows).join('text').attr('class', 'l')
     .attr('x', (r) => x(r.id)).attr('y', H - 6).attr('text-anchor', 'middle').text((r) => d3.utcFormat(narrow ? '%-m/%y' : "%b '%y")(toDate(r.date)));
 }

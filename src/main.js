@@ -151,6 +151,7 @@ async function init() {
   renderKpis();
   renderDeadlines($('deadlines'), state.fc);
   if (state.fc) renderForecasts(state.fc);
+  if (state.fc?.backtest.n && !state.fc.backtest.beats_base) $('fc-caveat').textContent = ` (so far no better than the base rate, n=${state.fc.backtest.n})`;
   renderSelected();
   renderCharts();
 

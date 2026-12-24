@@ -57,7 +57,7 @@ h3 small { display: block; font-weight: 400; font-size: .875rem; color: var(--mu
 .score .fig { font-size: 3.5rem; line-height: .85; font-weight: 800; letter-spacing: -.045em; white-space: nowrap; }
 .words .score .fig { font-family: var(--serif); font-weight: 600; }
 .score .fig small { font-size: 1.5rem; font-weight: 400; letter-spacing: -.01em; }
-.score .cap { font-size: .9375rem; line-height: 1.35; }
+.score .cap { text-wrap: balance; font-size: .9375rem; line-height: 1.35; }
 .blocks { display: flex; gap: 3px; margin-top: 14px; }
 .blocks i { flex: 0 1 19px; min-width: 0; cursor: pointer; }
 .blocks svg { display: block; width: 100%; height: auto; }
@@ -87,8 +87,8 @@ h3 small { display: block; font-weight: 400; font-size: .875rem; color: var(--mu
 .bar .year { font-weight: 700; }
 .tight .when { display: none; }
 .tight .year { align-self: flex-start; }
-.bar:hover { background: #ecebe4; }
-.bar.off { opacity: .16; }
+.bar:enabled:hover { background: #ecebe4; }
+.bar.off { opacity: .16; cursor: default; }
 .bar[aria-pressed="true"] { background: #e6e4da; box-shadow: inset 0 0 0 2px var(--fg); }
 .bar[aria-pressed="true"] .when { color: var(--fg); font-weight: 700; }
 
@@ -115,7 +115,7 @@ h3 small { display: block; font-weight: 400; font-size: .875rem; color: var(--mu
 .src { font-size: .9375rem; margin-top: 12px; }
 .src a { display: inline-block; padding-block: 10px; }
 .mvh { min-height: 44px; display: flex; align-items: center; font-size: 1rem; }
-.mv { font-weight: 800; font-size: clamp(5rem, 11.5vw, 10rem); line-height: .88; letter-spacing: -.065em; margin-left: -.03em; }
+.mv { font-weight: 800; font-size: clamp(5rem, 10.6vw, 9.4rem); line-height: .88; letter-spacing: -.065em; margin-left: -.03em; }
 .market .side { margin-top: 24px; }
 .ctx { font-size: 1.0625rem; max-width: 34rem; }
 .ab { display: grid; grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr)); gap: 0 20px; margin-top: 22px; }
@@ -211,6 +211,7 @@ footer { margin-top: 72px !important; padding-block: 0 48px; display: grid; grid
 footer .brand { color: var(--fg); }
 
 .failed > :not(#record), .failed #record > :not(.pair), .failed .market { display: none; }
+.failed .split { background: none; }
 
 /* ---------- narrow ---------- */
 @media (max-width: 900px) {
@@ -239,9 +240,12 @@ footer .brand { color: var(--fg); }
   .lede { margin-bottom: 14px; font-size: 1rem; }
   .words .lede { font-size: 1.125rem; }
   .score .fig { font-size: 3rem; }
-  .ends { gap: 0 20px; }
+  .ends { display: grid; grid-template-columns: 1fr 1fr; }
+  .ends span { display: block; }
+  .ends button { padding-block: 4px; }
   .index-h p { flex-basis: 100%; }
-  .filters { gap: 0 16px; }
+  .filters { gap: 0 13px; }
+  .filters button { font-size: .875rem; gap: 4px; }
   .bar .plot { height: 96px; }
   .pair .words { min-height: 0; padding-block: 8px 18px; }
   .pair .market { padding-block: 8px 20px; }

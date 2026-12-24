@@ -13,11 +13,11 @@ export function renderScorecard(events, onSelect) {
   set('n-broke', s.broke);
   set('avg', d3.format('.1f')(s.avgAbs) + '%');
   const month = (d) => d3.utcFormat('%b %Y')(new Date(d));
-  set('span', `${s.events} market-moving days, ${month(events[0].date)} to ${month(events[events.length - 1].date)}`);
+  set('span', `Event study of ${s.events} market-moving days, ${month(events[0].date)} to ${month(events[events.length - 1].date)}`);
 
   for (const [id, r] of Object.entries(extremes(events))) {
     const b = document.getElementById(id);
-    b.replaceChildren(`${id === 'worst' ? 'Worst' : 'Best'} day `, el('b', null, fmtPct(r.pct)), ` ${fmtDate(r.date)}`);
+    b.replaceChildren(`${id === 'worst' ? 'Worst' : 'Best'} day `, el('b', null, fmtPct(r.pct)), el('span', null, ` ${fmtDate(r.date)}`));
     b.addEventListener('click', () => onSelect(r.id));
   }
 
