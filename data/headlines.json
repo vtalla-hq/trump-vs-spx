@@ -2,17 +2,17 @@
  {
   "date": "2025-02-03",
   "missing": true,
-  "tried": "2026-12-16"
+  "tried": "2026-12-25"
  },
  {
   "date": "2025-02-21",
   "missing": true,
-  "tried": "2026-12-16"
+  "tried": "2026-12-25"
  },
  {
   "date": "2025-02-27",
   "missing": true,
-  "tried": "2026-12-16"
+  "tried": "2026-12-25"
  },
  {
   "date": "2025-03-03",
@@ -24,7 +24,7 @@
  {
   "date": "2025-03-06",
   "missing": true,
-  "tried": "2026-12-16"
+  "tried": "2026-12-25"
  },
  {
   "date": "2025-03-10",
@@ -36,27 +36,27 @@
  {
   "date": "2025-03-14",
   "missing": true,
-  "tried": "2026-12-16"
+  "tried": "2026-12-25"
  },
  {
   "date": "2025-03-24",
   "missing": true,
-  "tried": "2026-12-16"
+  "tried": "2026-12-25"
  },
  {
   "date": "2025-03-28",
   "missing": true,
-  "tried": "2026-12-16"
+  "tried": "2026-12-25"
  },
  {
   "date": "2025-04-03",
   "missing": true,
-  "tried": "2026-12-16"
+  "tried": "2026-12-25"
  },
  {
   "date": "2025-04-04",
   "missing": true,
-  "tried": "2026-12-16"
+  "tried": "2026-12-25"
  },
  {
   "date": "2025-04-07",
@@ -75,22 +75,22 @@
  {
   "date": "2025-04-10",
   "missing": true,
-  "tried": "2026-12-16"
+  "tried": "2026-12-25"
  },
  {
   "date": "2025-04-16",
   "missing": true,
-  "tried": "2026-12-16"
+  "tried": "2026-12-25"
  },
  {
   "date": "2025-04-21",
   "missing": true,
-  "tried": "2026-12-16"
+  "tried": "2026-12-25"
  },
  {
   "date": "2025-04-22",
   "missing": true,
-  "tried": "2026-12-16"
+  "tried": "2026-12-25"
  },
  {
   "date": "2025-05-12",
@@ -102,7 +102,7 @@
  {
   "date": "2025-05-23",
   "missing": true,
-  "tried": "2026-12-16"
+  "tried": "2026-12-25"
  },
  {
   "date": "2025-05-27",
@@ -128,32 +128,32 @@
  {
   "date": "2025-10-10",
   "missing": true,
-  "tried": "2026-12-16"
+  "tried": "2026-12-25"
  },
  {
   "date": "2025-10-13",
   "missing": true,
-  "tried": "2026-12-16"
+  "tried": "2026-12-25"
  },
  {
   "date": "2025-11-10",
   "missing": true,
-  "tried": "2026-12-16"
+  "tried": "2026-12-25"
  },
  {
   "date": "2025-11-13",
   "missing": true,
-  "tried": "2026-12-16"
+  "tried": "2026-12-25"
  },
  {
   "date": "2025-11-20",
   "missing": true,
-  "tried": "2026-12-16"
+  "tried": "2026-12-25"
  },
  {
   "date": "2025-11-24",
   "missing": true,
-  "tried": "2026-12-16"
+  "tried": "2026-12-25"
  },
  {
   "date": "2026-01-20",
@@ -165,22 +165,22 @@
  {
   "date": "2026-01-21",
   "missing": true,
-  "tried": "2026-12-16"
+  "tried": "2026-12-25"
  },
  {
   "date": "2026-02-06",
   "missing": true,
-  "tried": "2026-12-16"
+  "tried": "2026-12-25"
  },
  {
   "date": "2026-02-12",
   "missing": true,
-  "tried": "2026-12-16"
+  "tried": "2026-12-25"
  },
  {
   "date": "2026-02-20",
   "missing": true,
-  "tried": "2026-12-16"
+  "tried": "2026-12-25"
  },
  {
   "date": "2026-03-02",
@@ -433,5 +433,12 @@
   "url": "https://wtop.com/national/2026/12/how-major-us-stock-indexes-fared-tuesday-12-22-2026/",
   "title": "How major US stock indexes fared Tuesday 12/22/2026",
   "text": "Drops for Nvidia and other big stocks of chip companies dragged the U.S. market lower Tuesday, breaking Wall Street’s longest winning streak since October.\nThe S&P 500 sank 0.4% for its first loss in five days. The Dow Jones Industrial Average dipped by less than 0.1%, and the Nasdaq composite lost 1.1%.\nChip stocks sank after Congress approved a bill designed to keep the most advanced U.S. chips out of China. They offset gains for the majority of the stocks in the S&P 500."
+ },
+ {
+  "date": "2026-12-24",
+  "source": "WTOP / AP",
+  "url": "https://wtop.com/national/2026/12/how-major-us-stock-indexes-fared-thursday-12-24-2026/",
+  "title": "How major US stock indexes fared Thursday 12/24/2026",
+  "text": "The S&P 500 climbed 0.7% Thursday in an abbreviated day of trading and is back within 5% of its all-time high. The market will remain closed on Friday for Christmas. The Dow Jones Industrial Average added 0.9%, and the Nasdaq composite gained 0.6%.\nTrading was quiet worldwide, and stock indexes rose modestly across Europe and Asia. Treasury yields held relatively steady in the bond market following a dip for oil prices."
  }
 ]
